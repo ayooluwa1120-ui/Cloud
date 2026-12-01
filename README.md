@@ -1,43 +1,56 @@
-# CloudVault
+# MicroDrive
 
-A Next.js application environment scaffolded with the App Router. The project is currently a minimal starter app, intended as a foundation for a cloud-themed web experience or future product work.
+MicroDrive is a frontend cloud-storage product prototype built with Next.js App Router, React, TypeScript, and Tailwind CSS. It currently includes sign-in and account-creation screens plus a file-dashboard navigation shell.
 
-## Overview
+## Tech Stack
 
-This project contains the following:
-
-- Next 16
+- Next.js 16
 - React 19
-- TypeScript
-- Tailwind CSS
-- Biome for linting and formatting
+- TypeScript 7
+- Tailwind CSS 4
+- React Icons
+- Biome
 
-At this stage, the app renders a simple welcome page and provides the basic project structure needed to extend it with additional pages, components, and features.
+## Implemented Pages
+
+| Route | Description |
+| --- | --- |
+| `/` | Sign-in form with email, password, remember-me, forgot-password, Google sign-in, and signup links |
+| `/signup` | Account-creation form with name, date of birth, password, Google sign-up, and sign-in link |
+| `/dashboard/allFiles` | All-files dashboard placeholder |
+| `/dashboard/favorites` | Favorites files dashboard placeholder |
+| `/dashboard/images` | Image files  dashboard placeholder |
+| `/dashboard/documents` | Documents dashboard placeholder |
+| `/dashboard/sheets` | Excel Sheets dashboard placeholder |
+| `/dashboard/presentations` | Presentations dashboard placeholder |
+| `/dashboard/svgs` | SVGs dashboard placeholder |
+| `/dashboard/bin` | Bin dashboard placeholder |
+
+The dashboard pages share the client-side `Sidebar` navigation component. The "Add file" control currently opens a native file picker only; it does not upload or store files.
 
 ## Project Structure
 
 ```text
-.
-├── app/
-│   ├── globals.css        # Global styling and theme variables
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Home page component
-├── .gitignore
-├── next-env.d.ts
-├── package.json
-├── postcss.config.mjs
-├── tsconfig.json
-├── README.md
-├── package-lock.json
-└── node_modules/
+app/
+├── api/post/
+│   ├── userLoginRoute.ts       # Empty login route placeholder
+│   └── userSignUpRoute.ts      # Empty signup route placeholder
+├── components/
+│   └── sidebar.tsx             # Dashboard navigation and file-picker UI
+├── dashboard/
+│   ├── allFiles/page.tsx
+│   ├── bin/page.tsx
+│   ├── documents/page.tsx
+│   ├── favorites/page.tsx
+│   ├── images/page.tsx
+│   ├── presentations/page.tsx
+│   ├── sheets/page.tsx
+│   └── svgs/page.tsx
+├── signup/page.tsx             # Account-creation screen
+├── globals.css                 # Tailwind CSS entry point
+├── layout.tsx                  # Root document layout
+└── page.tsx                    # Sign-in screen
 ```
-
-## Key Files
-
-- `app/page.tsx`: Entry page for the application.
-- `app/layout.tsx`: App shell that wraps all pages.
-- `app/globals.css`: Tailwind import and CSS custom properties for branding colors.
-- `package.json`: Dependency and script configuration.
 
 ## Getting Started
 
@@ -46,49 +59,49 @@ At this stage, the app renders a simple welcome page and provides the basic proj
 - Node.js 20 or newer
 - npm
 
-### Installation
+### Install
 
 ```bash
 npm install
 ```
 
-### Run in Development Mode
+### Development
 
 ```bash
 npm run dev
 ```
 
-Then open the app in your browser at:
+Open `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
-
-## Available Scripts
+### Production
 
 ```bash
-npm run dev     # Start the Next.js development server
-npm run build   # Create a production build
-npm run start   # Run the production server
-npm run lint    # Run Biome lint checks
-npm run format  # Format code with Biome
+npm run build
+npm run start
 ```
 
-## Current State
+## Scripts
 
-For now, this project is a starter codebase rather than a full product implementation. The homepage currently displays a basic "Welcome to CloudVault!" screen, and the app is ready for customization.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run Biome checks across the project |
+| `npm run format` | Format the project with Biome |
 
-## Next Steps
+## Current Limitations
 
+- Authentication forms are visual prototypes and do not submit to a backend.
+- Google sign-in and sign-up buttons are not integrated with an identity provider.
+- The forgot-password link is a placeholder.
+- The login and signup API files are empty placeholders.
+- Dashboard content is placeholder text; file metadata and storage operations are not implemented.
+- No real sessions, protected routes, database, or file-storage service are configured.
+- Environment and credential configuration are not documented as part of a working authentication flow.
 
-- Replacing the default landing page with a custom landing page
-- Adding routes and reusable components
-- Connecting to an API or backend service
-- Implementing authentication, storage, or billing-related flows
-- Expanding the design system and styling
+## Validation
 
-## Notes
+The production build has been verified successfully with `npm run build`. All implemented routes were prerendered as static pages.
 
-- The project uses the Next.js App Router pattern.
-- Tailwind CSS is configured and ready for component styling.
-- The current codebase is intentionally minimal and suitable as a foundation for future development.
+`npx biome check app` currently reports formatting and import-order issues in application source files. `npm run lint` also scans generated `.next` output, so its repository-wide result can include build artifacts.
